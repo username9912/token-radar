@@ -3,24 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Launch Radar, pre-token protocols valued from their own record</title>
+<title>Launch Radar, pre-token protocols by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="hero">
-<div>
 <div class="hero-top">
 <h1>Launch Radar</h1>
-<p class="stamp" id="stamp">DefiLlama snapshot · model radar-2 refitted in this browser · offline</p>
+<p class="stamp" id="stamp">DefiLlama snapshot · offline</p>
 </div>
 <p class="verdict-line" id="verdict-line">Pre-token protocols ranked by implied value.</p>
 <p class="model-line"><strong>Implied value = launch value × token odds.</strong> Launch value is a cap curve fitted on traded tokens; token odds are the share of peers like a protocol that record a token. Tested held-out below.</p>
-</div>
-<div class="hero-chart panel">
-<div class="panel-head"><h2>Cap against TVL, fitted curve</h2></div>
-<div id="scatter" role="img"></div>
-<p class="scatter-cap">Traded tokens (grey), board launch values (blue), curve + P25–P75 band.</p>
-</div>
 </header>
 <section class="kpis" id="kpis"></section>
 <p class="integrity" id="integrity"></p>
@@ -43,7 +36,7 @@
 <input type="search" id="q" placeholder="Search  ( / )">
 <span class="sel"><select id="category"><option value="">All categories</option></select></span>
 <span class="sel"><select id="chain"><option value="">All chains</option></select></span>
-<button id="pins-toggle" aria-pressed="false">Pinned</button>
+<button id="pins-toggle">Pinned</button>
 <button id="reset">Reset</button>
 <button id="csv">CSV</button>
 <button id="json">JSON</button>
@@ -60,6 +53,7 @@
 <button role="tab" data-ev="value" aria-selected="true">Value ladder</button>
 <button role="tab" data-ev="odds" aria-selected="false">Odds ladder</button>
 <button role="tab" data-ev="range" aria-selected="false">Range honesty</button>
+<button role="tab" data-ev="curve" aria-selected="false">Fitted curve</button>
 </div>
 <div class="ev-panel" id="ev-value">
 <h3 id="value-title">Value if a token launches, typical miss</h3>
@@ -74,19 +68,25 @@
 <table class="mini" id="range-table"></table>
 <p class="fitted" id="fitted-line"></p>
 </div>
+<div class="ev-panel" id="ev-curve" hidden>
+<h3>Cap against TVL, fitted curve</h3>
+<div id="scatter"></div>
+<p class="scatter-cap">Traded tokens (grey), board launch values (blue), curve + P25–P75 band.</p>
+</div>
 <p class="reading" id="reading-line"></p>
 </section>
-<aside class="drawer" id="drawer" hidden>
-<button class="drawer-close" id="drawer-close">×</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Protocol detail">
+<button class="drawer-close" id="drawer-close" aria-label="Close detail">×</button>
 <div id="drawer-body"></div>
 </aside>
-<div class="scrim" id="scrim" hidden></div>
+<div class="tip" id="tip"></div>
 <footer class="method">
 <h2>How to read this board</h2>
 <p><strong>Launch value</strong>: ln(cap) = a + b·ln(TVL) plus a shrunk per-category effect, fitted on priced tokens passing sanity filters (cap/TVL 0.2% to 5000%, exchanges excluded). <strong>Token odds</strong>: a logistic fit on dated stand-alone peers, the share of peers like a protocol that record a token (years listed, category share, size, 7-day growth). The peers' record, not a forecast. <strong>Implied value</strong> = launch value × token odds, with the P25–P75 residual range. Off-list rows carry odds × 0.5.</p>
 <p><strong>Farm verdicts</strong>: expected drop = implied value × drop share × (deposit ÷ TVL), minus gas (Ethereum $9/tx, most L2s $0.40, Solana $0.05, Bitcoin $3, Tron $1, other $0.80), minus a 4%/yr capital charge. FARM = net &gt; $0 at $25/hour or more; MARGINAL = net &gt; $0 below that; SKIP = net ≤ $0.</p>
-<p>Ages are against the snapshot date. A protocol <em>records no token</em> on DefiLlama; that is not proof none exists. Claim only from links the protocol publishes. Nothing here is financial advice.</p>
-<p class="keys">Keys: <kbd>/</kbd> search · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+<p>Ages are against the snapshot date. A protocol <em>records no token</em> on DefiLlama; that is not proof none exists. Claim only from links the protocol publishes. Not financial advice.</p>
+<p>Keys: / search · j/k move · Enter open · Esc close</p>
 </footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
