@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar, pre-token protocols valued from their own record</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="band">
+  <div class="band-left">
+    <h1>Launch Radar</h1>
+    <p class="tagline">pre-token protocols, valued from their own record</p>
+  </div>
+  <p class="stamp" id="stamp">DefiLlama snapshot · model radar-2 refitted in this browser · offline</p>
+</header>
+
+<p class="model-line"><strong>Implied value = launch value × token odds.</strong>
+Launch value is a cap curve fitted on this snapshot's traded tokens; token odds are the share of
+peers like a protocol that record a token. Every term is fitted here and tested held-out below.
+Implied value is this board's model claim, not a price and not a promise a token will exist.</p>
+
+<section class="kpis" id="kpis" aria-label="Model evidence at a glance"></section>
+
+<section class="panel" aria-label="Protocol accounting">
+  <div class="panel-head">
+    <h2>Protocol accounting</h2>
+    <p>all <span id="ledger-total">758</span> snapshot protocols in exactly one lane</p>
+  </div>
+  <div class="ledger-bar" id="ledger-bar" role="img" aria-label="Stacked bar of protocol lanes"></div>
+  <ul class="ledger-legend" id="ledger-legend"></ul>
+</section>
+
+<p class="integrity" id="integrity" aria-label="Integrity checks"></p>
+
+<section class="panel" aria-label="Out-of-sample evidence">
+  <div class="panel-head">
+    <h2>Out-of-sample evidence</h2>
+    <p>a term is kept only if it lowers the held-out miss in both tests: leave-one-out, and walk-forward (earlier-listed tokens price later-listed ones)</p>
+  </div>
+  <div class="evidence-grid">
+    <div>
+      <h3 id="value-title">Value if a token launches, typical miss</h3>
+      <table class="mini" id="value-ladder"></table>
+    </div>
+    <div>
+      <h3 id="odds-title">Token odds, Brier score</h3>
+      <table class="mini" id="odds-ladder"></table>
+    </div>
+    <div>
+      <h3>Is the printed range honest?</h3>
+      <table class="mini" id="range-table"></table>
+      <p class="fitted" id="fitted-line"></p>
+      <div id="scatter" role="img" aria-label="Market cap against TVL for traded tokens, with the fitted curve and its P25 to P75 band"></div>
+      <p class="scatter-cap">Cap on TVL: traded tokens (grey), board launch values (blue), fitted curve + P25–P75 band.</p>
+    </div>
+  </div>
+  <p class="reading" id="reading-line"></p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <div class="tabs" id="lane-tabs" role="tablist" aria-label="Lane filter"></div>
+  <div class="chips" id="verdict-chips" aria-label="Verdict filter"></div>
+  <div class="sandbox">
+    <label>Deposit
+      <span class="sel"><select id="ticket">
+        <option value="1000">$1,000</option>
+        <option value="5000" selected>$5,000</option>
+        <option value="25000">$25,000</option>
+      </select></span>
+    </label>
+    <label>Drop share <span id="share-val">10%</span>
+      <input type="range" id="share" min="2" max="30" step="1" value="10">
+    </label>
+    <label>Horizon
+      <span class="sel"><select id="weeks">
+        <option value="4">4 wk</option>
+        <option value="8">8 wk</option>
+        <option value="12" selected>12 wk</option>
+        <option value="26">26 wk</option>
+      </select></span>
+    </label>
+  </div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search name, category, chain  ( / )" aria-label="Search">
+    <span class="sel"><select id="category" aria-label="Category"><option value="">All categories</option></select></span>
+    <span class="sel"><select id="chain" aria-label="Chain"><option value="">All chains</option></select></span>
+    <button id="pins-toggle" type="button" aria-pressed="false">Pinned</button>
+    <button id="reset" type="button">Reset</button>
+    <button id="csv" type="button">CSV</button>
+    <button id="json" type="button">JSON</button>
+    <p class="count" id="count"></p>
+  </div>
+</section>
+
+<div class="table-wrap">
+  <table class="board" id="board">
+    <thead><tr id="board-head"></tr></thead>
+    <tbody id="board-body"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocols match these filters. <button type="button" id="empty-reset">Reset filters</button></p>
+</div>
+
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="drawer-close" id="drawer-close" type="button" aria-label="Close detail">×</button>
+  <div id="drawer-body"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="method">
+  <h2>How to read this board</h2>
+  <p><strong>Launch value</strong> is the fitted curve's claim for what a token would be worth if the
+  protocol's record stayed as it is: ln(cap) = a + b·ln(TVL) plus a shrunk per-category effect,
+  fitted on the snapshot's priced tokens that pass sanity filters (cap/TVL between 0.2% and 5000%,
+  exchanges excluded). <strong>Token odds</strong> are a logistic fit on dated stand-alone peers , 
+  the share of peers like a protocol that record a token, from years listed, the category's token
+  share, size, and 7-day growth. It is the peers' record, not a forecast, and this page never says
+  a token will launch. <strong>Implied value</strong> = launch value × token odds, printed with the
+  curve's own P25–P75 residual range. Off-list rows (above the $50M floor but left off the house
+  list, where a parent protocol may be recorded elsewhere) carry odds × 0.5.</p>
+  <p><strong>Farm verdicts</strong> price one scenario: expected drop = implied value × drop share ×
+  (deposit ÷ TVL), minus the plan's gas (Ethereum $9/tx, most L2s $0.40, Solana $0.05, Bitcoin $3,
+  Tron $1, other chains $0.80), minus a capital charge at a 4%/yr T-bill rate over the horizon.
+  FARM = net &gt; $0 and at least $25 net per hour of work; MARGINAL = net &gt; $0 below that;
+  SKIP = net ≤ $0. Change the deposit, drop share or horizon above and the whole board re-prices.</p>
+  <p>Every age is measured against the snapshot date, never against today. A protocol
+  <em>records no token</em> on DefiLlama, that record is not proof none exists. Claim only from
+  links a protocol itself publishes, and never pay to claim. Nothing on this page is financial advice.</p>
+  <p class="keys">Keys: <kbd>/</kbd> search · <kbd>j</kbd>/<kbd>k</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
