@@ -7,16 +7,19 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div class="page" id="page">
 <header class="hero">
-<div class="hero-top">
+<div class="hero-main">
 <h1>Launch Radar</h1>
-<p class="stamp" id="stamp">DefiLlama snapshot · offline</p>
-</div>
 <p class="verdict-line" id="verdict-line">Pre-token protocols ranked by implied value.</p>
 <p class="model-line"><strong>Implied value = launch value × token odds.</strong> Launch value is a cap curve fitted on traded tokens; token odds are the share of peers like a protocol that record a token. Tested held-out below.</p>
+</div>
+<div class="hero-meta">
+<p class="stamp" id="stamp">DefiLlama snapshot · offline</p>
+<div class="integrity" id="integrity"></div>
+</div>
 </header>
 <section class="kpis" id="kpis"></section>
-<p class="integrity" id="integrity"></p>
 
 <section class="panel accounting">
 <div class="panel-head"><h2>Protocol accounting</h2><p>all <span id="ledger-total">758</span> snapshot protocols in exactly one lane</p></div>
@@ -44,7 +47,7 @@
 </div>
 </section>
 <div class="table-wrap">
-<table class="board"><thead><tr id="board-head"></tr></thead><tbody id="board-body"></tbody></table>
+<table class="board"><colgroup><col style="width:32px"><col style="width:36px"><col style="width:56px"><col style="width:240px"><col style="width:100px"><col style="width:64px"><col style="width:100px"><col style="width:108px"><col style="width:104px"><col style="width:130px"><col style="width:140px"><col style="width:84px"><col style="width:130px"></colgroup><thead><tr id="board-head"></tr></thead><tbody id="board-body"></tbody></table>
 <p class="empty" id="empty" hidden>No protocols match these filters. <button id="empty-reset">Reset filters</button></p>
 </div>
 <section class="panel">
@@ -75,6 +78,7 @@
 </div>
 <p class="reading" id="reading-line"></p>
 </section>
+</div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Protocol detail">
 <button class="drawer-close" id="drawer-close" aria-label="Close detail">×</button>
